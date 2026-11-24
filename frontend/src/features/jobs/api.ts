@@ -15,7 +15,7 @@ export async function fetchCompanyJobs(f: JobFilters, limit = PAGE_SIZE, id: str
 }
 export const fetchJob = (id: string) => api.get<{ data:Job }>(`/jobs/${id}`).then((r) => r.data.data);
 export const applyToJob = (id: string, coverNote?: string) =>
-    api.post(`/jobs/${id}/applications`, { coverNote }).then((r) => r.data.data);
+    api.post(`/applications/jobs/${id}`, { coverNote }).then((r) => r.data.data);
 
 const filterHelper=(f:JobFilters,limit=PAGE_SIZE) => {
     const params: Record<string, string | number> = { page: f.page,pageSize: limit, sort: f.sort };

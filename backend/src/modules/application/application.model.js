@@ -12,11 +12,7 @@ const applicationSchema = mongoose.Schema({
         ref: 'Job',
         required: true
     },
-    cv: {
-        type: String,
-        required: true
-    },
-    coverLetter: {
+    coverNote: {
         type: String,
         default: ""
     },

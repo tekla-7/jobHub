@@ -12,6 +12,9 @@ import {REFRESH_COOKIE_OPTIONS, REFRESH_TOKEN} from "./auth.constants.js";
 import {registerUserDetails} from "../user/userDetails.service.js";
 import mongoose from "mongoose";
 import {hash} from "bcryptjs";
+import UserDetailsModel from "../user/userDetails.model.js";
+import SavedJobsModel from "../saveJobs/savedJobs.model.js";
+import ApplicationModel from "../application/application.model.js";
 ///@desc create new user
 ///@route POST /api/auth/register
 export const register = catchAsync(async (req, res, next) => {

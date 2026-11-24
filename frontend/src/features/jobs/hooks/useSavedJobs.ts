@@ -1,8 +1,10 @@
 import {useAppSelector} from "../../../store/hooks";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {api} from "../../../core/api";
+import {SavedJob} from "../types/filter.type";
 
 const KEY = ['saved-job-ids'];
+const LIST = ['saved-jobs'];
 
 export function useSavedJobs() {
     const user = useAppSelector((s) => s.auth.user);
@@ -26,5 +28,13 @@ export function useToggleSaveJob() {
         },
         onError: (_e, _v, ctx) => qc.setQueryData(KEY, ctx?.prev ?? []),
         onSettled: () => qc.invalidateQueries({ queryKey: KEY }),
+    });
+}
+export function useSavedJobList() {
+    const user = useAppSelector((s) => s.auth.user);
+    return useQuery({
+        queryKey: LIST,
+        queryFn: () => api.get<{ data:SavedJob[]}>('/savedJobs').then((r) => r.data.data),
+        enabled: !!user,
     });
 }

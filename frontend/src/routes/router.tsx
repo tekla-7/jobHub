@@ -22,6 +22,9 @@ import CreateCompanyPage from "../features/companies/CreateCompanyPage";
 import DashboardPage from "../features/dashboard/DashboardPage";
 import ProfilePage from "../features/Profile/ProfilePage";
 import EditProfilePage from "../features/Profile/EditProfilePage";
+import ApplicationsPage from "../features/applications/ApplicarionsPage";
+import SavedJobsPage from "../features/Saved/SavedJobsPage";
+import SettingsPage from "../features/Settings/SettingsPage";
 const P = (title: string) => <Placeholder title={title} />;
 
 // const router = createBrowserRouter([
@@ -129,9 +132,9 @@ const router = createBrowserRouter([
             { index: true, element:<DashboardPage /> },
             { path: 'profile', element: <ProfilePage/> },
             { path: 'profile/edit', element: <EditProfilePage /> },
-            { path: 'saved', element: P('Saved jobs') },
-            { path: 'applications', element: P('Applications') },
-            { path: 'settings', element: P('Settings') },
+            { path: 'saved', element: <SavedJobsPage/> },
+            { path: 'applications', element: <ApplicationsPage/> },
+            { path: 'settings', element:<SettingsPage/> },
         ],
     },
 

@@ -1,6 +1,15 @@
 import express from "express";
 import {protect} from "../../middleware/auth.middleware.js";
-import {me, myDetails, updateEmail, updateName, updateUser, user, users} from "./userDetails.controller.js";
+import {
+    deleteAccount,
+    me,
+    myDetails,
+    updateEmail,
+    updateName,
+    updateUser,
+    user,
+    users
+} from "./userDetails.controller.js";
 import upload from "../../shared/utils/multer.config.js";
 import uploadCV from "../../middleware/uploadCV.js";
 import uploadProfileFiles from "../../middleware/updateProfileFiles.js";
@@ -18,4 +27,5 @@ router.patch('/me',
     ]),  updateUser)
 router.patch('/me/email', updateEmail)
 router.patch('/me/name', updateName)
+router.delete('/me', deleteAccount);
 export default router;

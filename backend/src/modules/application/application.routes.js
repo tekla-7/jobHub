@@ -14,7 +14,10 @@ import {COMPANY_ROLES} from "../company/company.constants.js";
 
 const router=express.Router();
 router.use(protect);
-router.post('/jobs/:jobId',uploadCV.single('cv'),submitApplication)
+router.post('/jobs/:jobId',(req, res, next) => {
+    console.log('ROUTE REACHED');
+    next();
+},submitApplication)
 router.get('/me',myApplication)
 router.get('/companies/:companyId',authorizeCompanyMember(COMPANY_ROLES.OWNER,COMPANY_ROLES.RECRUITER,COMPANY_ROLES.ADMIN),myCompanyApplication);
 router.get('/:applicationId',getApplication)

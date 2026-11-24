@@ -16,43 +16,39 @@ import {APPLICATION_STATUS} from "./application.constants.js";
 ///@desc post application
 ///@route post /api/application/jobs/:jobId
 export const submitApplication = catchAsync(async (req, res, next) => {
-    const {jobId} = req.params;
-    const {coverLetter} = req.body;
+    const { jobId } = req.params;
+    const { coverNote } = req.body;
     const jobDetail = await job(jobId);
+
     if (!jobDetail) {
         return next(new AppError('Job not found', 404));
     }
+
     const existing = await findApplication({
         candidate: req.user._id,
         job: jobId,
-    })
+    });
+
     if (existing) {
         return next(new AppError('You have already applied for this job', 409));
-
     }
-    const result = await uploadToCloudinary(
-        req.file.buffer, 'cvs'
-    )
+
     const application = await createApplication({
         candidate: req.user._id,
         job: jobId,
-        cv: result.secure_url,
-        coverLetter,
-    })
-    res.status(200).json({
+        coverNote
+    });
+
+    res.status(201).json({
         message: 'Successfully created application',
         data: application,
-    })
-})
-///@desc get my application
+    });
+});///@desc get my application
 ///@route get /api/application/me
 export const myApplication = catchAsync(async (req, res, next) => {
     const id = req.user._id;
-    const features = new APIFeatures(userApplication(id), req.query,['name'])
-    await features.filter();
-    features.sort().paginate();
-    const totalCount = await count(features.filterQuery);
-    const application = await features.query.populate({
+
+    const application = await userApplication(id).populate({
         path: 'job',
         select: 'company title description location status',
         populate: {
@@ -60,15 +56,17 @@ export const myApplication = catchAsync(async (req, res, next) => {
             select: 'name'
         }
     });
-    res.status(200).json({
-        message: `Get application successfully`,
+
+    return res.status(200).json({
+        message: 'Get application successfully',
         data: {
             items: application,
-            totalCount
-        },
-
+            totalCount: application.length
+        }
     });
-})
+});
+
+
 ///@desc get company application
 ///@route get /api/application/companies/:companyId
 export const myCompanyApplication = catchAsync(async (req, res, next) => {
@@ -113,7 +111,7 @@ export const withdrawApplication = catchAsync(async (req, res, next) => {
     if (!application) {
         return next(new AppError('Application not found', 404));
     }
-    if (!application.candidate.toString() !== req.user._id.toString()) {
+    if (application.candidate.toString() !== req.user._id.toString()) {
         return next(new AppError('Application not found', 404));
     }
     if (!isApplicationActive(application)) {
@@ -132,6 +130,9 @@ export const applicationStatusChange = catchAsync(async (req, res, next) => {
     const {applicationId} = req.params;
     const application = await getApplicationById(applicationId);
     const {status}=req.body
+    if (!application) {
+        return next(new AppError('Application not found', 404));
+    }
     if (!isApplicationActive(application)) {
         return next(new AppError('This application can no longer be updated', 400));
     }

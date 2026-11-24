@@ -10,5 +10,4 @@ router.use(protect)
 router.post('/logout', logout);
 router.patch('/change-password',changePassword)
 
-
 export default router;

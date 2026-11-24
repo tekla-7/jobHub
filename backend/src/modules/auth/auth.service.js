@@ -65,3 +65,6 @@ export const findUserCompanyMemberships = async (userId) => {
         .populate("company", "name logo")
         .select("company role");
 };
+export const deleteUserRefreshTokens = (userId) => {
+    return RefreshToken.deleteMany({ accountId: userId });
+};

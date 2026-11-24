@@ -8,7 +8,7 @@ import PageHeader from "../../shared/components/PageHeader";
 import {PATHS} from "../../routes/paths";
 import EmptyState from "../../shared/components/EmptyState";
 import {formatDate} from "../jobs/format";
-import StatusBadge from "../applications/StatusBadge";
+import StatusBadge from "../applications/components/StatusBadge";
 
 
 function Stat({ label, value, to }: { label: string; value: number | string; to: string }) {

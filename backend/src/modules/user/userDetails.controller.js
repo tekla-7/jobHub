@@ -8,12 +8,16 @@ import cloudinary from "../../config/cloudinary.js";
 import {
     correctPassword,
     createAuthSession,
-    deleteRefreshToken,
+    deleteRefreshToken, deleteUserRefreshTokens, findById,
     findUserCompanyMemberships
 } from "../auth/auth.service.js";
 import {AppError} from "../../shared/errors/appError.js";
 import {findUser, userById} from "../auth/user.service.js";
 import {REFRESH_COOKIE_OPTIONS, REFRESH_TOKEN} from "../auth/auth.constants.js";
+import UserDetailsModel from "./userDetails.model.js";
+import SavedJobsModel from "../saveJobs/savedJobs.model.js";
+import ApplicationModel from "../application/application.model.js";
+import UserModel from "../auth/user.model.js";
 ///@desc get users
 ///@route get /api/users
 export const users = catchAsync(async (req, res, next) => {
@@ -253,8 +257,8 @@ export const updateEmail = catchAsync(async (req, res, next) => {
     }
     user.email = email;
     await user.save();
-    await deleteRefreshToken(user._id)
-    const {refreshToken, token} = await createAuthSession(({id: iser._id}))
+    await deleteUserRefreshTokens(user._id)
+    const {refreshToken, token} = await createAuthSession(({id: user._id}))
     res.cookie(REFRESH_TOKEN, refreshToken, REFRESH_COOKIE_OPTIONS);
     return res.status(200).json({
         message: "Email updated successfully",
@@ -272,10 +276,36 @@ export const updateName = catchAsync(async (req, res, next) => {
     user.name = name;
     await user.save();
     await deleteRefreshToken(user._id)
-    const {refreshToken, token} = await createAuthSession(({id: iser._id}))
+    const {refreshToken, token} = await createAuthSession(({id: user._id}))
     res.cookie(REFRESH_TOKEN, refreshToken, REFRESH_COOKIE_OPTIONS);
     return res.status(200).json({
         message: "Name updated successfully",
         token: token,
     });
 })
+
+
+
+export const deleteAccount = catchAsync(async (req, res, next) => {
+    const userId = req.user._id;
+
+    const user = await findById(userId);
+
+    if (!user) {
+        return next(new AppError('User not found', 404));
+    }
+
+    await deleteRefreshToken(userId);
+
+    await UserDetailsModel.deleteOne({ user: userId });
+
+    await SavedJobsModel.deleteMany({ user: userId });
+    await ApplicationModel.deleteMany({ candidate: userId });
+    await UserModel.findByIdAndDelete(userId);
+
+    res.clearCookie(REFRESH_TOKEN, REFRESH_COOKIE_OPTIONS);
+
+    return res.status(200).json({
+        message: 'Account deleted successfully'
+    });
+});

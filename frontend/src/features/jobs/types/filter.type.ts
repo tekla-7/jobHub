@@ -1,4 +1,5 @@
 import {SortKey} from "../constants";
+import {Job} from "./job.type";
 
 export interface JobFilters{
     search:string,
@@ -11,4 +12,7 @@ export interface JobFilters{
     salaryMax?:number,
     sort:SortKey,
     page:number,
+}
+export interface SavedJob {
+    job: Job; createdAt: string;
 }

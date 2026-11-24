@@ -7,24 +7,21 @@ import {AppError} from "../../shared/errors/appError.js";
 ///@desc get users saved jobs
 ///@route get /api/savedJobs
 export const savedJobs = catchAsync(async (req, res, next) => {
-    const features = new APIFeatures(query(req.user._id), req.query,['name'])
-    await features.filter();
-    features.sort().paginate();
-    const totalCount = await count(features.filterQuery);
-    const savedJobs = await features.query.populate({
+    const jobs = await query(req.user._id).populate({
         path: 'job',
-        select: 'company title description location',
         populate: {
             path: 'company',
-            select: 'name'
+            select: 'name logo'
         }
     });
+    // const jobs = await query(req.user._id).populate('job');
+
+    console.log(JSON.stringify(jobs, null, 2));
     return res.status(200).json({
         message: `Get jobs successfully`,
-        data: {
-            items: savedJobs,
-            totalCount
-        },
+        data:
+            jobs,
+
 
     });
 })
