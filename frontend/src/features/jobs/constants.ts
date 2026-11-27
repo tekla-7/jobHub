@@ -13,3 +13,6 @@ export type SortKey = (typeof SORT_OPTIONS)[number]['value'];
 
 export const PAGE_SIZE = 10;
 export const labelOf = (v: string) => v.charAt(0).toUpperCase() + v.slice(1).replace(/_/g, ' ');
+export const JOB_STATUSES = ['draft', 'active', 'closed'] as const;
+
+export type JobStatus = (typeof JOB_STATUSES)[number];

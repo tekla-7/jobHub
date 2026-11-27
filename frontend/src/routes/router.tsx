@@ -25,6 +25,7 @@ import EditProfilePage from "../features/Profile/EditProfilePage";
 import ApplicationsPage from "../features/applications/ApplicarionsPage";
 import SavedJobsPage from "../features/Saved/SavedJobsPage";
 import SettingsPage from "../features/Settings/SettingsPage";
+import OverviewPage from "../features/employer/OverviewPage";
 const P = (title: string) => <Placeholder title={title} />;
 
 // const router = createBrowserRouter([
@@ -145,7 +146,7 @@ const router = createBrowserRouter([
         errorElement: <ErrorPage />,
         children: [
             // owner / admin / recruiter
-            { index: true, element: P('Company overview') },
+            { index: true, element:<OverviewPage /> },
             { path: 'jobs', element: P('My jobs') },
             { path: 'jobs/new', element: P('Create job') },
             { path: 'jobs/:id/applicants', element: P('Applicants') },

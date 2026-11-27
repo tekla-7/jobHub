@@ -52,27 +52,28 @@ const toDefaults = (p: Profile): FormValues => ({
     skills: p.skills ?? [],
 
     experience: (p.experience ?? []).map((e) => ({
-        title: e.title,
+        title: e.position,
         company: e.company,
-        startDate: e.startDate?.slice(0, 7) ?? '',
-        endDate: e.endDate?.slice(0, 7) ?? '',
-        current: !e.endDate,
+        startDate: e.startAt?.slice(0, 7) ?? '',
+        endDate: e.endAt?.slice(0, 7) ?? '',
+        current: !e.endAt,
         description: e.description ?? '',
     })),
 
     education: (p.education ?? []).map((e) => ({
         degree: e.degree,
-        school: e.school,
-        startYear: e.startYear ? String(e.startYear) : '',
-        endYear: e.endYear ? String(e.endYear) : '',
+        school: e.institution,
+        startYear: e.startAt ? String(e.startAt) : '',
+        endYear: e.endAt ? String(e.endAt) : '',
     })),
 
     contact: {
-        phone: p.contact?.phone ?? '',
-        website: p.contact?.website ?? '',
-        linkedin: p.contact?.linkedin ?? '',
-        visibility: p.contact?.visibility ?? 'applied',
+        phone: p?.phone ?? '',
+        website: p.website ?? '',
+        linkedin: p.LinkedIn ?? '',
+        visibility: 'applied',
     },
+// TODO visibility
 });
 
 
@@ -159,7 +160,7 @@ function EditProfileForm({ profile }: { profile: Profile }) {
             <PageHeader title="Edit profile" subtitle="Changes appear on the profile employers see." />
 
             <FormCard title="Profile photo" hint="A clear, friendly photo helps employers recognise you. It uploads right away.">
-                <AvatarUpload name={profile.name} src={profile.avatarUrl} />
+                <AvatarUpload name={profile.name} src={profile.profileImg} />
             </FormCard>
 
             <FormCard title="Basic information">
@@ -238,7 +239,7 @@ function EditProfileForm({ profile }: { profile: Profile }) {
             </FormCard>
 
             <FormCard title="CV" hint="Employers can download it from your profile. It uploads right away.">
-                <CvUpload cvName={profile.cvName} cvUrl={profile.cvUrl} />
+                <CvUpload cvName={profile.cv} cvUrl={profile.cv} />
             </FormCard>
 
             <FormCard title="Contact information" hint="Your email comes from your account. You can change it in Settings.">

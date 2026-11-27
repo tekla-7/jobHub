@@ -15,3 +15,4 @@ export const STATUS_STYLE: Record<ApplicationStatus, string> = {
 };
 
 export const canWithdraw = (s: ApplicationStatus) => s === 'applied' || s === 'reviewing' || s === 'interview';
+export const ALL_STATUSES: ApplicationStatus[] = [...STATUS_FLOW, 'rejected'];
