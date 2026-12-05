@@ -1,8 +1,9 @@
 import {useMutation} from "@tanstack/react-query";
 import {login, logOut, register} from "../auth.api";
-import {LoginBody, RegisterBody} from "../auth.types";
+import {LoginBody, RegisterBody, User} from "../auth.types";
 import {useAppDispatch} from "../../../store/hooks";
 import {logout, setCredentials, switchContext} from "../../../store/user-slice";
+import {api} from "../../../core/api";
 
 export function useLogin() {
     const dispatch = useAppDispatch();
@@ -32,4 +33,8 @@ export function useLogOut() {
             dispatch(logout())
         }
     })
+}
+export async function fetchMe(): Promise<User> {
+    const d = unwrap<any>((await api.get('/users/me')).data);
+    return toUser(d?.user ?? d);
 }

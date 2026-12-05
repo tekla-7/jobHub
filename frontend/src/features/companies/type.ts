@@ -9,6 +9,8 @@ export interface Company {
     website?: string;
     description?: string;
     openJobs?: number;
+    phone?:string;
+    foundedYear?: number;
 }
 
 export interface CompaniesResponse {
